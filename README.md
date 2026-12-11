@@ -25,6 +25,19 @@ A fixer's own test is written by the same session that wrote the fix, so before 
 
 Fixers land each fix by **merge request** that names the finding ID and carries the regression test as proof. The project's review and pipeline merge it — the lead merges nothing, and moves a finding to `fixed` when it hears the merge. When you ask, the lead produces the status of your findings in the spreadsheet's shape so you can return it.
 
+## Models per role
+
+`aizy.json` sets a model per role: the **lead** runs on `opus` (your high-level session — coordination and status, mostly mechanical), while the **fixer** and **verifier** run on `claude-mythos-5-2`, strongest at reproducing a finding, writing the fix, and the independent re-test. These sessions start on that model with no extra step.
+
+Override per project without editing the plugin:
+
+```sh
+aizy project set <project> --role-model aizy-remediate:lead=claude-mythos-5-2
+aizy project set <project> --role-model aizy-remediate:fixer=opus
+```
+
+`auto` returns a role to the model set here; `session new --model` picks one for a single session. Mythos is gated per organization — teammates without access should map the Mythos roles to a model they have.
+
 ## Install
 
 ```sh

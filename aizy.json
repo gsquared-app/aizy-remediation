@@ -9,9 +9,12 @@
       "keep": true,
       "group": true,
       "scope": true,
-      "hears": ["merged"],
+      "hears": [
+        "merged"
+      ],
       "name": "{project}-remediation",
-      "icon": "flag"
+      "icon": "flag",
+      "model": "opus"
     },
     {
       "role": "fixer",
@@ -19,7 +22,8 @@
       "new": "New Fixer",
       "scope": true,
       "merge": false,
-      "icon": "hammer"
+      "icon": "hammer",
+      "model": "claude-mythos-5-2"
     },
     {
       "role": "verifier",
@@ -27,7 +31,8 @@
       "new": "New Verifier",
       "scope": true,
       "merge": false,
-      "icon": "eye"
+      "icon": "eye",
+      "model": "claude-mythos-5-2"
     }
   ]
 }
