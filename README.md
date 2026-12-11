@@ -1,16 +1,16 @@
-# aizy-remediate
+# aizy-remediation
 
 An [Aizy](https://aizy.gsquared.app/) way of working for **remediating penetration-test findings**. When someone hands you a spreadsheet of findings to confirm, fix, and test, this lets you run your slice of it from a single high-level session instead of living inside each fix.
 
-It is the remediation counterpart to [`aizy-pentest`](https://github.com/ggal625/aizy-pentest) (which runs the test) and [`aizy-incident`](https://github.com/ggal625/aizy-incident) (which investigates incidents). One session leads; fixer sessions do the in-the-weeds work and report results up.
+It is the remediation counterpart to [`aizy-red-team`](https://github.com/ggal625/aizy-red-team) (which runs the test) and [`aizy-response`](https://github.com/ggal625/aizy-response) (which investigates incidents). One session leads; fixer sessions do the in-the-weeds work and report results up.
 
 ## Roles
 
 | Role | Who starts it | What it does |
 |------|---------------|--------------|
-| `aizy-remediate:lead` | you (one per project) | Reads the findings assigned to you, keeps a confirm/fix/test status table, starts a fixer per finding and a verifier per fix, relays the few real questions, reports results back up. Does none of the work itself. |
-| `aizy-remediate:fixer` | the lead | Takes one finding: confirms it's real (or flags a false positive / already-fixed), fixes it, writes a regression test that fails before and passes after, and — once verified — opens a merge request naming the finding. |
-| `aizy-remediate:verifier` | the lead | A different session from the fixer: independently reproduces the finding against the fix to confirm it's closed, checks the regression test fails without the fix, and runs the suite. Rules verified or not verified; writes no fix. |
+| `aizy-remediation:lead` | you (one per project) | Reads the findings assigned to you, keeps a confirm/fix/test status table, starts a fixer per finding and a verifier per fix, relays the few real questions, reports results back up. Does none of the work itself. |
+| `aizy-remediation:fixer` | the lead | Takes one finding: confirms it's real (or flags a false positive / already-fixed), fixes it, writes a regression test that fails before and passes after, and — once verified — opens a merge request naming the finding. |
+| `aizy-remediation:verifier` | the lead | A different session from the fixer: independently reproduces the finding against the fix to confirm it's closed, checks the regression test fails without the fix, and runs the suite. Rules verified or not verified; writes no fix. |
 
 ## How it keeps you out of the weeds
 
@@ -32,8 +32,8 @@ Fixers land each fix by **merge request** that names the finding ID and carries 
 Override per project without editing the plugin:
 
 ```sh
-aizy project set <project> --role-model aizy-remediate:lead=claude-mythos-5-2
-aizy project set <project> --role-model aizy-remediate:fixer=opus
+aizy project set <project> --role-model aizy-remediation:lead=claude-mythos-5-2
+aizy project set <project> --role-model aizy-remediation:fixer=opus
 ```
 
 `auto` returns a role to the model set here; `session new --model` picks one for a single session. Mythos is gated per organization — teammates without access should map the Mythos roles to a model they have.
@@ -41,9 +41,9 @@ aizy project set <project> --role-model aizy-remediate:fixer=opus
 ## Install
 
 ```sh
-aizy plugin add https://github.com/ggal625/aizy-remediate.git   # or a local path
-aizy project set <project> --way aizy-remediate
-aizy session new <project> --role aizy-remediate:lead
+aizy plugin add https://github.com/ggal625/aizy-remediation.git   # or a local path
+aizy project set <project> --way aizy-remediation
+aizy session new <project> --role aizy-remediation:lead
 ```
 
 Then tell the lead where the findings are (a spreadsheet file, a shared sheet, or pasted rows) and which are yours; it records that as its scope and starts fixers from there. See [Your own way of working](https://aizy.gsquared.app/ways-of-working/) for how ways are added, updated, and shared across machines.
