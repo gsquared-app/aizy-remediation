@@ -20,6 +20,14 @@
       "scope": true,
       "merge": false,
       "icon": "hammer"
+    },
+    {
+      "role": "verifier",
+      "make": "Make Verifier",
+      "new": "New Verifier",
+      "scope": true,
+      "merge": false,
+      "icon": "eye"
     }
   ]
 }

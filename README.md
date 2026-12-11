@@ -8,17 +8,20 @@ It is the remediation counterpart to [`aizy-pentest`](../aizy-pentest) (which ru
 
 | Role | Who starts it | What it does |
 |------|---------------|--------------|
-| `aizy-remediate:lead` | you (one per project) | Reads the findings assigned to you, keeps a confirm/fix/test status table, starts a fixer per finding, relays the few real questions, reports results back up. Fixes nothing itself. |
-| `aizy-remediate:fixer` | the lead | Takes one finding: confirms it's real (or flags a false positive / already-fixed), fixes it, writes a regression test that fails before and passes after, and opens a merge request naming the finding. |
+| `aizy-remediate:lead` | you (one per project) | Reads the findings assigned to you, keeps a confirm/fix/test status table, starts a fixer per finding and a verifier per fix, relays the few real questions, reports results back up. Does none of the work itself. |
+| `aizy-remediate:fixer` | the lead | Takes one finding: confirms it's real (or flags a false positive / already-fixed), fixes it, writes a regression test that fails before and passes after, and — once verified — opens a merge request naming the finding. |
+| `aizy-remediate:verifier` | the lead | A different session from the fixer: independently reproduces the finding against the fix to confirm it's closed, checks the regression test fails without the fix, and runs the suite. Rules verified or not verified; writes no fix. |
 
 ## How it keeps you out of the weeds
 
 - The lead hands each fixer the **whole finding** up front, so fixers run without an opening interview — you stay in the lead's session.
-- The lead holds **one status row per finding** and keeps it in every reply: `confirming → real / false positive / already fixed → fixing → in review → fixed`, plus `won't fix` and `blocked`. A glance tells you where the whole effort stands.
-- Fixers send questions **up to the lead**, not to you directly; the lead puts the real ones to you under the finding's ID and sends your answer back down.
+- The lead holds **one status row per finding** and keeps it in every reply: `confirming → real / false positive / already fixed → fixing → verifying → in review → fixed`, plus `verification failed`, `won't fix`, and `blocked`. A glance tells you where the whole effort stands.
+- Fixers and verifiers send questions **up to the lead**, not to you directly; the lead puts the real ones to you under the finding's ID and sends your answer back down.
 - **False positives, already-fixed, and won't-fix are results**, not failures — they're what you report back to whoever ran the test.
 
-## Landing fixes
+## Verification, then landing
+
+A fixer's own test is written by the same session that wrote the fix, so before anything goes up for review the lead starts a **verifier** — a *different* session — that independently reproduces the finding against the fix, confirms the regression test fails without the fix, and runs the suite. Only on a `verified` ruling does the fixer open its merge request; a `not verified` ruling goes back to the fixer with what failed. (With no lead running, a fixer reports the fix as *unverified* and leaves the choice to you — so the gate is never silently skipped.)
 
 Fixers land each fix by **merge request** that names the finding ID and carries the regression test as proof. The project's review and pipeline merge it — the lead merges nothing, and moves a finding to `fixed` when it hears the merge. When you ask, the lead produces the status of your findings in the spreadsheet's shape so you can return it.
 
