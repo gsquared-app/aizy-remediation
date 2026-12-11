@@ -2,7 +2,7 @@
 
 An [Aizy](https://aizy.gsquared.app/) way of working for **remediating penetration-test findings**. When someone hands you a spreadsheet of findings to confirm, fix, and test, this lets you run your slice of it from a single high-level session instead of living inside each fix.
 
-It is the remediation counterpart to [`aizy-pentest`](../aizy-pentest) (which runs the test) and [`aizy-incident`](../aizy-incident) (which investigates incidents). One session leads; fixer sessions do the in-the-weeds work and report results up.
+It is the remediation counterpart to [`aizy-pentest`](https://github.com/ggal625/aizy-pentest) (which runs the test) and [`aizy-incident`](https://github.com/ggal625/aizy-incident) (which investigates incidents). One session leads; fixer sessions do the in-the-weeds work and report results up.
 
 ## Roles
 
