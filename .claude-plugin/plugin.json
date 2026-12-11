@@ -1,0 +1,5 @@
+{
+  "name": "aizy-remediate",
+  "description": "An Aizy way of working for remediating penetration-test findings: a lead reads the findings assigned to one developer, keeps a confirm/fix/test status table, and starts a fixer per finding that confirms it, fixes it, tests the fix, and opens a merge request",
+  "version": "0.1.0"
+}

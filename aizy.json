@@ -1,0 +1,25 @@
+{
+  "roles": [
+    {
+      "role": "lead",
+      "make": "Make Remediation Lead",
+      "remove": "Remove Remediation Lead",
+      "new": "New Remediation Lead",
+      "single": true,
+      "keep": true,
+      "group": true,
+      "scope": true,
+      "hears": ["merged"],
+      "name": "{project}-remediation",
+      "icon": "flag"
+    },
+    {
+      "role": "fixer",
+      "make": "Make Fixer",
+      "new": "New Fixer",
+      "scope": true,
+      "merge": false,
+      "icon": "hammer"
+    }
+  ]
+}

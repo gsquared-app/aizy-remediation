@@ -1,0 +1,16 @@
+{
+  "description": "Gives a session in a worktree with one of this plugin's roles that role's text when it starts",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/role.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
