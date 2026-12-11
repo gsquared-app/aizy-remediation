@@ -28,7 +28,7 @@ Fixers land each fix by **merge request** that names the finding ID and carries 
 ## Install
 
 ```sh
-aizy plugin add https://github.com/<your-org>/aizy-remediate.git   # or a local path
+aizy plugin add https://github.com/ggal625/aizy-remediate.git   # or a local path
 aizy project set <project> --way aizy-remediate
 aizy session new <project> --role aizy-remediate:lead
 ```
