@@ -4,6 +4,16 @@ An [Aizy](https://aizy.gsquared.app/) way of working for **remediating penetrati
 
 It is the remediation counterpart to [`aizy-red-team`](https://github.com/ggal625/aizy-red-team) (which runs the test) and [`aizy-response`](https://github.com/ggal625/aizy-response) (which investigates incidents). One session leads; fixer sessions do the in-the-weeds work and report results up.
 
+> **⚠️ Disclaimer**
+>
+> This is an **untested** Aizy way of working. It was designed from [published multi-agent orchestration patterns](https://www.anthropic.com/research/multiagent-systems), not validated in a real engagement — treat it as a starting point, not a finished tool.
+>
+> It orchestrates **AI sessions that take security-sensitive actions**. Read the role instructions before you run it, and run it only against systems and data you are authorized to work with.
+>
+> Provided **as is, with no warranty** — use at your own risk.
+>
+> If it doesn't fit your environment, **fork it and adjust the roles and models** to suit — see [Aizy: Ways of Working](https://aizy.gsquared.app/ways-of-working/) for how ways and roles are written.
+
 ## Roles
 
 | Role | Who starts it | What it does |
