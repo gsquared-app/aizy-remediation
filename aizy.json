@@ -1,4 +1,5 @@
 {
+  "schema": 2,
   "roles": [
     {
       "role": "lead",
@@ -7,7 +8,6 @@
       "new": "New Remediation Lead",
       "single": true,
       "keep": true,
-      "group": true,
       "scope": true,
       "hears": [
         "merged"
@@ -18,8 +18,6 @@
     },
     {
       "role": "fixer",
-      "make": "Make Fixer",
-      "new": "New Fixer",
       "scope": true,
       "merge": false,
       "icon": "hammer",
@@ -27,12 +25,9 @@
     },
     {
       "role": "verifier",
-      "make": "Make Verifier",
-      "new": "New Verifier",
-      "scope": true,
-      "merge": false,
       "icon": "eye",
-      "model": "claude-mythos-5-2"
+      "model": "claude-mythos-5-2",
+      "where": "shared"
     }
   ]
 }

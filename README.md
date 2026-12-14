@@ -22,6 +22,8 @@ It is the remediation counterpart to [`aizy-red-team`](https://github.com/gsquar
 | `aizy-remediation:fixer` | the lead | Takes one finding: confirms it's real (or flags a false positive / already-fixed), fixes it, writes a regression test that fails before and passes after, and — once verified — opens a merge request naming the finding. |
 | `aizy-remediation:verifier` | the lead | A different session from the fixer: independently reproduces the finding against the fix to confirm it's closed, checks the regression test fails without the fix, and runs the suite. Rules verified or not verified; writes no fix. |
 
+You start only the lead, the one role Aizy offers you; the lead starts the rest, and Aizy lists each under it. Each fixer works in a worktree of its own; a verifier joins its fixer's worktree as a guest, changes nothing there, and reports its ruling to the lead.
+
 ## How it keeps you out of the weeds
 
 - The lead hands each fixer the **whole finding** up front, so fixers run without an opening interview — you stay in the lead's session.
@@ -57,3 +59,7 @@ aizy session new <project> --role aizy-remediation:lead
 ```
 
 Then tell the lead where the findings are (a spreadsheet file, a shared sheet, or pasted rows) and which are yours; it records that as its scope and starts fixers from there. See [Your own way of working](https://aizy.gsquared.app/ways-of-working/) for how ways are added, updated, and shared across machines.
+
+## Source
+
+Its source lives in Aizy's own repository, which is private, beside the Aizy code it depends on. Each Aizy release that changes it publishes it here, tagged with that release's version, so changes are made there and this repository takes no pull requests. To adjust it for your own use, fork it.

@@ -5,8 +5,9 @@
 # `aizy session show --json`, such as aizy-orchestra:orchestrator); its text is
 # roles/<its short name>.md at the plugin's root. After it come the scope Aizy
 # keeps for the worktree, for a role that takes one (`"scope": true` in the
-# plugin's aizy.json), and the worktree whose session started this one, which
-# this session reports to.
+# plugin's aizy.json), and the session this one reports to: the session that
+# started it while that runs Claude, else the newest Claude session of the
+# worktree whose session started this one's worktree.
 #
 # SessionStart fires on a new session, a resumed or restarted one, /clear and
 # compaction, so the session has its role again after each. For a role of
@@ -60,6 +61,36 @@ if jq -e --arg short "$short" --arg role "$role" \
     fi
 fi
 
+# The session that started this one, while it runs Claude: it is the one this session reports to,
+# wherever it is (its own worktree, one it shares as a guest, or a folder of its own).
+sessions=$(aizy session list --json 2>/dev/null) || sessions='[]'
+started_by=$(jq -r '.startedBy // empty' <<<"$session")
+if [ -n "$started_by" ]; then
+    starter=$(jq -c --arg id "$started_by" \
+        'first(.[]? | select(.id == $id and .running == true and .claude == true)) // empty' <<<"$sessions" 2>/dev/null)
+    if [ -n "$starter" ]; then
+        starter_role=$(jq -r '.role // empty' <<<"$starter")
+        starter_worktree=$(jq -r '.worktree // empty' <<<"$starter")
+        echo
+        echo "## Who this session reports to"
+        echo
+        line="The session that started this one is $started_by"
+        [ -n "$starter_role" ] && line="$line, with the role $starter_role"
+        # With no worktree, a session with a role is in its role's folder, and one with none in the main checkout.
+        if [ -n "$starter_worktree" ]; then
+            line="$line, in the worktree $starter_worktree"
+        elif [ -n "$starter_role" ]; then
+            line="$line, in a folder of its own"
+        else
+            line="$line, in the main checkout"
+        fi
+        printf '%s.\n' "$line"
+        printf 'Look its address up just before sending (`aizy session address %s`), as /aizy:message says.\n' "$started_by"
+        exit 0
+    fi
+fi
+
+# Else the worktree whose session started this one's worktree, and its newest session.
 [ -n "$project" ] && [ -n "$worktree" ] || exit 0
 worktrees=$(aizy worktree list "$project" --json 2>/dev/null) || exit 0
 parent=$(jq -r --arg name "$worktree" 'first(.[]? | select(.name == $name) | .parent // empty) // empty' <<<"$worktrees" 2>/dev/null)
@@ -75,7 +106,6 @@ else
     printf 'This worktree'"'"'s parent is %s, whose session started this one.\n' "$parent"
 fi
 # The newest Claude session running there, as `aizy session address` picks one.
-sessions=$(aizy session list --json 2>/dev/null) || sessions='[]'
 parent_session=$(jq -r --arg project "$project" --arg name "$parent" '
     [.[]? | select(.project == $project and .worktree == $name and .running == true and .claude == true)]
     | sort_by(.createdAt) | last | .id // empty' <<<"$sessions" 2>/dev/null)
